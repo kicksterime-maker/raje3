@@ -1,0 +1,755 @@
+<!-- ... existing code ... -->
+            /* Custom Scrollbar */
+            ::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+            ::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: rgba(99, 102, 241, 0.3);
+                border-radius: 9999px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: rgba(99, 102, 241, 0.6);
+            }
+            @keyframes pulseSlow {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.6; }
+            }
+            .animate-pulse-slow {
+                animation: pulseSlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            /* Raje3 Mario Stage Track & Treasure Animations */
+            .mario-sky-track {
+                background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 72%, #86efac 72%, #16a34a 100%);
+            }
+            .dark .mario-sky-track {
+                background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 72%, #14532d 72%, #052e16 100%);
+            }
+            @keyframes floatTreasure {
+                0%, 100% { transform: translateY(0px) rotate(-2deg); }
+                50% { transform: translateY(-6px) rotate(2deg); }
+            }
+            .treasure-bob {
+                animation: floatTreasure 2s ease-in-out infinite;
+            }
+        </style>
+    </head>
+<!-- ... existing code ... -->
+                    <div class="text-left hidden sm:block">
+                        <p id="header-username" class="text-xs font-bold leading-none text-slate-800 dark:text-slate-100">Étudiant 3AC</p>
+                        <p id="header-progress-mini" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">0% révisé</p>
+                    </div>
+                    <span id="header-points-pill" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[10px] font-extrabold">
+                        <i class="fa-solid fa-coins"></i> <span id="header-points-val">0</span> pts
+                    </span>
+                    <i class="fa-solid fa-pen text-[10px] text-slate-400 ml-0.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Bottom/Sub Navigation -->
+        <div class="md:hidden flex items-center justify-around border-t border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1.5">
+            <button onclick="switchTab('matieres')" id="mob-nav-matieres" class="mob-nav-tab flex-1 py-1.5 rounded-xl text-xs font-bold flex flex-col items-center gap-1 text-brand-600 dark:text-brand-400 bg-brand-50/70 dark:bg-brand-950/50">
+                <i class="fa-solid fa-book-open text-sm"></i>
+                <span>Cours & PDF</span>
+            </button>
+            <button onclick="switchTab('game')" id="mob-nav-game" class="mob-nav-tab flex-1 py-1.5 rounded-xl text-xs font-bold flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
+                <i class="fa-solid fa-gamepad text-sm"></i>
+                <span>Mario Quiz</span>
+            </button>
+            <button onclick="switchTab('ai')" id="mob-nav-ai" class="mob-nav-tab flex-1 py-1.5 rounded-xl text-xs font-bold flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
+                <i class="fa-solid fa-robot text-sm"></i>
+                <span>Raje3 AI</span>
+            </button>
+            <button onclick="switchTab('community')" id="mob-nav-community" class="mob-nav-tab flex-1 py-1.5 rounded-xl text-xs font-bold flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400">
+                <i class="fa-solid fa-users text-sm"></i>
+                <span>Coin Étudiants</span>
+            </button>
+        </div>
+    </header>
+<!-- ... existing code ... -->
+            <!-- Main Navigation Tabs (Desktop) -->
+            <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+                <button onclick="switchTab('matieres')" id="nav-matieres" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Doroos & Exercices</span>
+                </button>
+                <button onclick="switchTab('game')" id="nav-game" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-brand-600">
+                    <i class="fa-solid fa-gamepad text-amber-500"></i>
+                    <span>Mario Quiz & Badges</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">10 Badges</span>
+                </button>
+                <button onclick="switchTab('ai')" id="nav-ai" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-brand-600">
+                    <i class="fa-solid fa-robot text-indigo-500"></i>
+                    <span>Raje3 AI</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">Guide</span>
+                </button>
+                <button onclick="switchTab('community')" id="nav-community" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-brand-600">
+                    <i class="fa-solid fa-users text-emerald-500"></i>
+                    <span>Coin Étudiants</span>
+                    <span id="chat-badge" class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                </button>
+            </nav>
+<!-- ... existing code ... -->
+                    <!-- Right Column: Integrated Interactive Document & Exercise Reader -->
+                    <div id="lesson-reader-col" class="lg:col-span-8">
+                        <div id="lesson-reader-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm">
+                            <!-- Populated by JS when a lesson is selected -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1B: RAJE3 MARIO QUIZ MINI-GAME & 10 BADGES SYSTEM      -->
+        <!-- ========================================================= -->
+        <section id="section-game" class="hidden space-y-6">
+            <!-- Top Stats & Current Badge Banner -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-3xl p-5 text-white shadow-lg flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-100">Total des Points</p>
+                        <p id="game-total-points" class="text-3xl font-extrabold mt-1">0 pts</p>
+                        <p class="text-[11px] text-amber-100 mt-1">+25 pts / question + Trésor du Stage !</p>
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-3xl p-5 text-white shadow-lg flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-100">Badge Actuel Débloqué</p>
+                        <p id="game-current-badge-name" class="text-xl font-extrabold mt-1">Pas encore de badge (0+ pts)</p>
+                        <p id="game-next-badge-hint" class="text-[11px] text-indigo-100 mt-1">Jma3 50 pts bach takhod #1 Sondoss l9araya !</p>
+                    </div>
+                    <div id="game-current-badge-icon" class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Coffres Trésor Ouverts</span>
+                        <span id="game-treasures-count" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">0 / 4</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                        Kola Stage fih <strong>5 questions</strong>. Ila kmmelti l'5 questions o depassiti l'stage, kay-t7ell lik <strong>le Trésor</strong> o kay-zidék points !
+                    </p>
+                    <button type="button" onclick="simulateDemoPoints()"
+                        class="mt-3 w-full py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 dark:hover:bg-amber-900/70 text-amber-900 dark:text-amber-200 text-xs font-extrabold transition-colors flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Mode Démo : +250 pts (chof kifach kay-banou les badges)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Game Arena + Stage Selector -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Stage Selector & Mario Track -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                            Khtar Stage (5 Questions / Stage)
+                        </h3>
+                        <div id="mario-stages-list" class="space-y-2.5">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Mario Stage Quiz & Treasure Chest -->
+                <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <!-- Mario Visual Runner Track -->
+                    <div class="mario-sky-track relative h-32 px-5 pt-4 flex flex-col justify-between border-b border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between text-xs font-extrabold">
+                            <span id="mario-stage-badge" class="px-3 py-1 rounded-full bg-slate-900/75 text-white backdrop-blur-sm">
+                                Stage 1 • 5 Questions
+                            </span>
+                            <span id="mario-q-counter" class="px-3 py-1 rounded-full bg-white/90 text-slate-900 shadow-sm">
+                                Question 1 / 5
+                            </span>
+                        </div>
+
+                        <!-- Progress Runner Line: Mario -> 5 Checkpoints -> Treasure -->
+                        <div class="relative w-full pb-2">
+                            <div class="w-full h-2 bg-black/20 rounded-full overflow-hidden">
+                                <div id="mario-progress-bar" class="h-full bg-amber-400 transition-all duration-500" style="width: 10%"></div>
+                            </div>
+                            <div class="flex items-center justify-between -mt-4">
+                                <div id="mario-runner-icon" class="w-9 h-9 rounded-2xl bg-rose-600 border-2 border-white text-white flex items-center justify-center text-sm font-extrabold shadow-lg transition-all duration-500">
+                                    <i class="fa-solid fa-hat-wizard"></i>
+                                </div>
+                                <div id="mario-treasure-chest" class="treasure-bob w-10 h-10 rounded-2xl bg-amber-400 border-2 border-amber-700 text-amber-950 flex items-center justify-center text-base shadow-lg">
+                                    <i class="fa-solid fa-gem"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question / Stage Complete & Treasure Box -->
+                    <div id="mario-quiz-body" class="p-5 sm:p-7">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10 Badges Showcase Grid -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-medal text-amber-500"></i>
+                            <span>Les 10 Badges Raje3 (من 50 نقطة حتى 1200 نقطة)</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Kola ma jma3ti points b'l'Mario Quiz o b'l'révision dial doross, kay-t-débloquer lik badge jdid !
+                        </p>
+                    </div>
+                </div>
+                <div id="badges-10-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+<!-- ... existing code ... -->
+        // =========================================================================
+        // 1B. RAJE3 MARIO QUIZ STAGES (5 QUESTIONS PER STAGE + TREASURE) & 10 BADGES
+        // =========================================================================
+        const BADGES_10 = [
+            { id: 1, name: "Sondoss l9araya", pointsRequired: 50, icon: "fa-seedling", color: "from-emerald-500 to-teal-600", desc: "Bditi b'7amas o raje3ti l'awal merra !" },
+            { id: 2, name: "Lmojtahid", pointsRequired: 120, icon: "fa-book-reader", color: "from-blue-500 to-indigo-600", desc: "Kat-khdem b'ntidam o ma kat-3gezch." },
+            { id: 3, name: "Harban", pointsRequired: 200, icon: "fa-bolt", color: "from-amber-500 to-orange-600", desc: "200 pts ! Harban 3la l'kssal o kat-t7en l'as2ila." },
+            { id: 4, name: "Ostora", pointsRequired: 300, icon: "fa-dragon", color: "from-purple-600 to-fuchsia-600", desc: "300 pts ! Niveau ostora f doroos 3AC." },
+            { id: 5, name: "Ostade", pointsRequired: 420, icon: "fa-chalkboard-user", color: "from-rose-600 to-pink-600", desc: "420 pts ! Wlliti kat-fhem l'9awa3id b7al ostade." },
+            { id: 6, name: "9annas l'no9at", pointsRequired: 550, icon: "fa-crosshairs", color: "from-cyan-600 to-sky-600", desc: "550 pts ! Kat-jib no9at wa3rin f l'froud." },
+            { id: 7, name: "3ab9ari 3AC", pointsRequired: 700, icon: "fa-lightbulb", color: "from-yellow-500 to-amber-600", desc: "700 pts ! Dhaka2 o sor3a f l'jawab." },
+            { id: 8, name: "Wach l'Local & Régional", pointsRequired: 850, icon: "fa-shield-halved", color: "from-teal-600 to-emerald-700", desc: "850 pts ! Mst3dd l'Examen Local o Régional." },
+            { id: 9, name: "Sultan l'Moraja3a", pointsRequired: 1000, icon: "fa-crown", color: "from-orange-600 to-red-600", desc: "1000 pts ! Sayyed dial l'moraja3a bla stop." },
+            { id: 10, name: "Champion Raje3", pointsRequired: 1200, icon: "fa-trophy", color: "from-indigo-600 via-purple-600 to-amber-500", desc: "1200 pts ! L'a3la badge f Raje3 — Champion 3AC !" }
+        ];
+
+        const MARIO_STAGES = [
+            {
+                id: "stage-1",
+                title: "Stage 1 : Maths & Racines / Thalès",
+                subtitle: "5 Questions • Trésor : Coffre d'Or (+100 pts)",
+                treasureName: "Trésor du Mathématicien",
+                treasureBonus: 100,
+                questions: [
+                    {
+                        q: "Quel est le résultat de √48 + √12 - √27 ?",
+                        options: ["2√3", "3√3", "4√3", "6√3"],
+                        correct: 2,
+                        hint: "√48 = 4√3, √12 = 2√3, √27 = 3√3."
+                    },
+                    {
+                        q: "Si 2 ≤ x ≤ 4 et 1 ≤ y ≤ 3, quel est l'encadrement correct de (x - y) ?",
+                        options: ["1 ≤ x - y ≤ 1", "-1 ≤ x - y ≤ 3", "2 ≤ x - y ≤ 3", "-2 ≤ x - y ≤ 2"],
+                        correct: 1,
+                        hint: "-3 ≤ -y ≤ -1 puis additionne avec 2 ≤ x ≤ 4."
+                    },
+                    {
+                        q: "Dans un triangle ABC rectangle en A, si AB = 6 et AC = 8, alors BC =",
+                        options: ["10", "14", "√14", "7"],
+                        correct: 0,
+                        hint: "BC² = 6² + 8² = 36 + 64 = 100."
+                    },
+                    {
+                        q: "Quelle est la valeur exacte de cos²(35°) + sin²(35°) ?",
+                        options: ["0", "1", "2", "cos(70°)"],
+                        correct: 1,
+                        hint: "Identité trigonométrique fondamentale d'un angle aigu."
+                    },
+                    {
+                        q: "Si l'angle inscrit AMB intercepte le même arc que l'angle au centre AOB et AMB = 40°, alors AOB =",
+                        options: ["20°", "40°", "80°", "140°"],
+                        correct: 2,
+                        hint: "L'angle au centre vaut le double de l'angle inscrit."
+                    }
+                ]
+            },
+            {
+                id: "stage-2",
+                title: "Stage 2 : Physique-Chimie & SVT",
+                subtitle: "5 Questions • Trésor : Diamant Scientifique (+120 pts)",
+                treasureName: "Trésor du Labo 3AC",
+                treasureBonus: 120,
+                questions: [
+                    {
+                        q: "Quel précipité obtient-on en ajoutant de la soude (NaOH) à une solution contenant des ions Cu²⁺ ?",
+                        options: ["Précipité rouille", "Précipité bleu", "Précipité blanc", "Aucun précipité"],
+                        correct: 1,
+                        hint: "Cu(OH)₂ a une couleur bleue caractéristique."
+                    },
+                    {
+                        q: "Quelle est la formule de la loi d'Ohm aux bornes d'un conducteur ohmique ?",
+                        options: ["P = U × I", "U = R × I", "P = m × g", "V = d / t"],
+                        correct: 1,
+                        hint: "Tension U (en V) = Résistance R (en Ω) × Intensité I (en A)."
+                    },
+                    {
+                        q: "Si une voiture roule à 72 km/h, quelle est sa vitesse en m/s ?",
+                        options: ["72 m/s", "25 m/s", "20 m/s", "18 m/s"],
+                        correct: 2,
+                        hint: "Divise 72 par 3,6."
+                    },
+                    {
+                        q: "Quel enzyme transforme l'amidon cuit en maltose à 37°C ?",
+                        options: ["La lipase", "L'amylase", "La pepsine", "La bile"],
+                        correct: 1,
+                        hint: "Présente dans la salive et le suc pancréatique."
+                    },
+                    {
+                        q: "Quel groupe sanguin est considéré comme donneur universel dans le système ABO ?",
+                        options: ["AB⁺", "O⁻", "A⁺", "B⁻"],
+                        correct: 1,
+                        hint: "Ne possède aucun agglutinogène A, B ni Rhésus."
+                    }
+                ]
+            },
+            {
+                id: "stage-3",
+                title: "Stage 3 : Français & العربية",
+                subtitle: "5 Questions • Trésor : Couronne des Lettres (+140 pts)",
+                treasureName: "Trésor des Lettres & Grammaire",
+                treasureBonus: 140,
+                questions: [
+                    {
+                        q: "Dans « Bien qu'il pleuve, il sort », quel mode suit « bien que » ?",
+                        options: ["L'indicatif", "Le subjonctif", "L'impératif", "Le conditionnel"],
+                        correct: 1,
+                        hint: "Concession avec « bien que » ou « quoique »."
+                    },
+                    {
+                        q: "Qui est l'auteur de « L'Île au Trésor » au programme de 3AC ?",
+                        options: ["Victor Hugo", "Robert Louis Stevenson", "Guy de Maupassant", "Molière"],
+                        correct: 1,
+                        hint: "Auteur écossais du célèbre roman d'aventures."
+                    },
+                    {
+                        q: "ما وزن اسم الآلة في كلمة «مِفْتَاح» ؟",
+                        options: ["مِفْعَل", "مِفْعَال", "مِفْعَلَة", "فَعّالَة"],
+                        correct: 1,
+                        hint: "مِفْـ + عَا + ل ← مِفْعَال."
+                    },
+                    {
+                        q: "لماذا يُمنع اسم «مَسَاجِدُ» من الصرف ؟",
+                        options: ["العلمية والعدل", "صيغة منتهى الجموع", "ألف التأنيث المقصورة", "الوصفية ووزن الفعل"],
+                        correct: 1,
+                        hint: "جمع تكسير بعد ألفه حرفان."
+                    },
+                    {
+                        q: "في جملة «نحن — المغاربةَ — نحب وطننا»، ماذا يُعرب «المغاربةَ» ؟",
+                        options: ["فاعل مرفوع", "مفعول به منصوب لفعل محذوف وجوباً", "مبتدأ مؤخر", "تمييز منصوب"],
+                        correct: 1,
+                        hint: "أسلوب الاختصاص بعد ضمير المتكلم «نحن»."
+                    }
+                ]
+            },
+            {
+                id: "stage-4",
+                title: "Stage 4 : الاجتماعيات & التربية الإسلامية",
+                subtitle: "5 Questions • Trésor : Trésor Impérial (+160 pts)",
+                treasureName: "Trésor de l'Histoire & Valeurs",
+                treasureBonus: 160,
+                questions: [
+                    {
+                        q: "متى تم توقيع معاهدة الحماية على المغرب بفاس ؟",
+                        options: ["11 يناير 1944", "30 مارس 1912", "6 نونبر 1975", "24 أكتوبر 1929"],
+                        correct: 1,
+                        hint: "بداية القرن العشرين (سنة 1912)."
+                    },
+                    {
+                        q: "أين انطلقت الأزمة الاقتصادية الكبرى يوم الخميس الأسود سنة 1929 ؟",
+                        options: ["بورصة لندن", "بورصة وول ستريت بنيويورك", "بورصة طوكيو", "بورصة باريس"],
+                        correct: 1,
+                        hint: "في الولايات المتحدة الأمريكية."
+                    },
+                    {
+                        q: "ما هو مقدار الزكاة الواجب إخراجه في النقود والذهب ؟",
+                        options: ["10%", "5%", "2.5% (ربع العشر)", "1%"],
+                        correct: 2,
+                        hint: "1 على 40 من المبلغ الذي بلغ النصاب وحال عليه الحول."
+                    },
+                    {
+                        q: "ما السورة القرآنية المقررة في الأسدوس الأول للثالثة إعدادي ؟",
+                        options: ["سورة الحديد", "سورة الحشر", "سورة النور", "سورة الكهف"],
+                        correct: 1,
+                        hint: "تتضمن إجلاء بني النضير وأسماء الله الحسنى في آخرها."
+                    },
+                    {
+                        q: "متى حدثت المسيرة الخضراء السلمية لاسترجاع الساقية الحمراء ؟",
+                        options: ["20 غشت 1953", "6 نونبر 1975", "18 نونبر 1956", "16 ماي 1930"],
+                        correct: 1,
+                        hint: "شهر نونبر سنة 1975."
+                    }
+                ]
+            }
+        ];
+<!-- ... existing code ... -->
+        // Study Groups & Messages
+        let activeGroupId = "grp-general";
+
+        // Mario Quiz & Badges State
+        let studentPoints = 0;
+        let claimedTreasures = [];
+        let activeStageId = "stage-1";
+        let currentQuestionIdx = 0;
+        let stageCorrectCount = 0;
+        let selectedOptionIdx = null;
+        let isAnswerChecked = false;
+<!-- ... existing code ... -->
+        function loadFromStorage() {
+            try {
+                const savedProfile = localStorage.getItem("raje3_profile_v2");
+                if (savedProfile) userProfile = JSON.parse(savedProfile);
+
+                const savedCompleted = localStorage.getItem("raje3_completed_v2");
+                if (savedCompleted) completedLessons = JSON.parse(savedCompleted);
+
+                const savedGroups = localStorage.getItem("raje3_groups_v2");
+                if (savedGroups) studyGroups = JSON.parse(savedGroups);
+
+                const savedMsgs = localStorage.getItem("raje3_messages_v2");
+                if (savedMsgs) groupMessages = JSON.parse(savedMsgs);
+
+                const savedPts = localStorage.getItem("raje3_points_v2");
+                if (savedPts) studentPoints = parseInt(savedPts, 10) || 0;
+
+                const savedTreasures = localStorage.getItem("raje3_treasures_v2");
+                if (savedTreasures) claimedTreasures = JSON.parse(savedTreasures);
+            } catch (e) {
+                console.warn("Erreur lecture localStorage:", e);
+            }
+        }
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem("raje3_profile_v2", JSON.stringify(userProfile));
+                localStorage.setItem("raje3_completed_v2", JSON.stringify(completedLessons));
+                localStorage.setItem("raje3_groups_v2", JSON.stringify(studyGroups));
+                localStorage.setItem("raje3_messages_v2", JSON.stringify(groupMessages));
+                localStorage.setItem("raje3_points_v2", String(studentPoints));
+                localStorage.setItem("raje3_treasures_v2", JSON.stringify(claimedTreasures));
+            } catch (e) {
+                console.warn("Erreur sauvegarde localStorage:", e);
+            }
+        }
+<!-- ... existing code ... -->
+            renderSubjectsGrid();
+            updateOverallProgress();
+            renderMarioStagesList();
+            renderMarioQuizBody();
+            renderBadgesGrid();
+            updatePointsAndBadgeUI();
+            renderGroupsList();
+            renderGroupMessages();
+            // Switch directly to Mario Quiz & Badges model preview on first view if desired
+            if (!localStorage.getItem("raje3_seen_model")) {
+                localStorage.setItem("raje3_seen_model", "1");
+                switchTab("game");
+            }
+        });
+<!-- ... existing code ... -->
+        // =========================================================================
+        // 4. NAVIGATION & TAB SWITCHING
+        // =========================================================================
+        let currentTab = "matieres";
+
+        function switchTab(tabName) {
+            currentTab = tabName || "matieres";
+            ["matieres", "game", "ai", "community"].forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const deskBtn = document.getElementById(`nav-${t}`);
+                const mobBtn = document.getElementById(`mob-nav-${t}`);
+                if (!sec) return;
+
+                if (t === currentTab) {
+                    sec.classList.remove("hidden");
+                    if (deskBtn) {
+                        deskBtn.classList.add("bg-white", "dark:bg-slate-900", "text-brand-600", "dark:text-brand-400", "shadow-sm");
+                        deskBtn.classList.remove("text-slate-600", "dark:text-slate-300");
+                    }
+                    if (mobBtn) {
+                        mobBtn.classList.add("text-brand-600", "dark:text-brand-400", "bg-brand-50/70", "dark:bg-brand-950/50");
+                        mobBtn.classList.remove("text-slate-500", "dark:text-slate-400");
+                    }
+                } else {
+                    sec.classList.add("hidden");
+                    if (deskBtn) {
+                        deskBtn.classList.remove("bg-white", "dark:bg-slate-900", "text-brand-600", "dark:text-brand-400", "shadow-sm");
+                        deskBtn.classList.add("text-slate-600", "dark:text-slate-300");
+                    }
+                    if (mobBtn) {
+                        mobBtn.classList.remove("text-brand-600", "dark:text-brand-400", "bg-brand-50/70", "dark:bg-brand-950/50");
+                        mobBtn.classList.add("text-slate-500", "dark:text-slate-400");
+                    }
+                }
+            });
+        }
+
+        window.switchTab = switchTab;
+                completedLessons.push(lessonId);
+                awardPoints(20, "Leçon révisée (+20 pts) !");
+                showToast("Bravo ! Leçon marquée comme révisée (+20 pts) ✅", "success");
+            } else {
+                completedLessons.splice(idx, 1);
+                showToast("Statut de révision retiré.", "info");
+            }
+            saveToStorage();
+            updateOverallProgress();
+            renderLessonsList(selectedSubjectId, lessonId);
+        }
+<!-- ... existing code ... -->
+        // =========================================================================
+        // 6B. RAJE3 MARIO QUIZ ENGINE & 10 BADGES UNLOCK LOGIC
+        // =========================================================================
+        function awardPoints(pts, reason = "") {
+            const prevBadge = getHighestUnlockedBadge(studentPoints);
+            studentPoints += pts;
+            const newBadge = getHighestUnlockedBadge(studentPoints);
+            saveToStorage();
+            updatePointsAndBadgeUI();
+            renderBadgesGrid();
+
+            if (newBadge && (!prevBadge || newBadge.id > prevBadge.id)) {
+                showToast(`🎉 Badge débloqué : #${newBadge.id} ${newBadge.name} (${newBadge.pointsRequired} pts) !`, "success");
+            } else if (reason) {
+                showToast(reason, "success");
+            }
+        }
+
+        function simulateDemoPoints() {
+            awardPoints(250, "Mode Démo : +250 pts ajoutés ! Chouf les badges débloqués 🔥");
+            if (!claimedTreasures.includes("stage-1")) {
+                claimedTreasures.push("stage-1");
+            }
+            saveToStorage();
+            updatePointsAndBadgeUI();
+            renderMarioStagesList();
+            renderMarioQuizBody();
+        }
+
+        function chooseMarioOption(optIdx) {
+            if (isAnswerChecked) return;
+            selectedOptionIdx = optIdx;
+            renderMarioQuizBody();
+        }
+
+        function checkMarioAnswer() {
+            if (selectedOptionIdx === null || isAnswerChecked) return;
+            const stage = MARIO_STAGES.find(s => s.id === activeStageId);
+            const qObj = stage.questions[currentQuestionIdx];
+            isAnswerChecked = true;
+
+            if (selectedOptionIdx === qObj.correct) {
+                stageCorrectCount++;
+                awardPoints(25, "Jawab s7i7 ! +25 pts f Mario Quiz 🎯");
+            } else {
+                showToast("Jawab machi s7i7, chouf l'indice o kmmel l'stage !", "info");
+            }
+            renderMarioQuizBody();
+        }
+
+        function nextMarioStep() {
+            const stage = MARIO_STAGES.find(s => s.id === activeStageId);
+            if (currentQuestionIdx < stage.questions.length - 1) {
+                currentQuestionIdx++;
+                selectedOptionIdx = null;
+                isAnswerChecked = false;
+                renderMarioQuizBody();
+            } else {
+                // Stage completed (all 5 questions answered) -> advance to Treasure screen
+                currentQuestionIdx = stage.questions.length;
+                renderMarioQuizBody();
+            }
+        }
+
+        function openStageTreasure(stageId) {
+            const stage = MARIO_STAGES.find(s => s.id === stageId);
+            if (!stage) return;
+            if (!claimedTreasures.includes(stageId)) {
+                claimedTreasures.push(stageId);
+                awardPoints(stage.treasureBonus, `💎 Rba7ti ${stage.treasureName} (+${stage.treasureBonus} pts) !`);
+            } else {
+                showToast("Hada l'trésor rak déja fta7tih o rba7ti points dialou !", "info");
+            }
+            renderMarioStagesList();
+            renderMarioQuizBody();
+        }
+
+        function renderMarioQuizBody() {
+            const stage = MARIO_STAGES.find(s => s.id === activeStageId) || MARIO_STAGES[0];
+            const totalQ = stage.questions.length;
+            const isStageFinished = currentQuestionIdx >= totalQ;
+
+            document.getElementById("mario-stage-badge").textContent = `${stage.title} • ${totalQ} Questions`;
+            document.getElementById("mario-q-counter").textContent = isStageFinished
+                ? "Stage Dépassé • Trésor !"
+                : `Question ${currentQuestionIdx + 1} / ${totalQ}`;
+
+            const pct = isStageFinished ? 100 : Math.round(((currentQuestionIdx + (isAnswerChecked ? 1 : 0.3)) / totalQ) * 100);
+            document.getElementById("mario-progress-bar").style.width = `${Math.min(100, pct)}%`;
+
+            const body = document.getElementById("mario-quiz-body");
+            if (!body) return;
+
+            if (isStageFinished) {
+                const alreadyClaimed = claimedTreasures.includes(stage.id);
+                body.innerHTML = `
+                    <div class="text-center py-4 space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 flex items-center justify-center text-3xl treasure-bob shadow-md">
+                            <i class="fa-solid ${alreadyClaimed ? "fa-gem" : "fa-treasure-chest"}"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                                Stage Dépassé ! Score : ${stageCorrectCount} / ${totalQ}
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
+                                ${stage.treasureName}
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                                Wsselti l'nhayet l'stage ! Fte7 l'coffre bach takhod <strong>+${stage.treasureBonus} points</strong> o t-9rréb l'badge dialek.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                            <button onclick="openStageTreasure('${stage.id}')"
+                                class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-extrabold text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-gem"></i>
+                                <span>${alreadyClaimed ? "Trésor Déjà Récupéré ✅" : `Ouvrir le Trésor (+${stage.treasureBonus} pts)`}</span>
+                            </button>
+                            <button onclick="selectMarioStage('${stage.id}')"
+                                class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition-colors">
+                                Rejouer ce Stage
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const qObj = stage.questions[currentQuestionIdx];
+            body.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                            Question ${currentQuestionIdx + 1} sur ${totalQ}
+                        </span>
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-400">
+                            +25 pts si correct
+                        </span>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+                        ${qObj.q}
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${qObj.options
+                            .map((opt, idx) => {
+                                let styleCls = "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-brand-500";
+                                if (isAnswerChecked) {
+                                    if (idx === qObj.correct) {
+                                        styleCls = "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-100 font-extrabold";
+                                    } else if (idx === selectedOptionIdx) {
+                                        styleCls = "bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-100";
+                                    }
+                                } else if (idx === selectedOptionIdx) {
+                                    styleCls = "bg-brand-50 dark:bg-brand-950/60 border-brand-600 text-brand-900 dark:text-brand-100 ring-2 ring-brand-500/30";
+                                }
+                                return `
+                                    <button type="button" onclick="chooseMarioOption(${idx})"
+                                        class="p-3.5 rounded-2xl border text-left text-sm font-semibold transition-all flex items-center gap-3 ${styleCls}">
+                                        <span class="w-7 h-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-extrabold shrink-0">
+                                            ${["A", "B", "C", "D"][idx]}
+                                        </span>
+                                        <span>${opt}</span>
+                                    </button>
+                                `;
+                            })
+                            .join("")}
+                    </div>
+
+                    ${
+                        isAnswerChecked
+                            ? `
+                        <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-900 dark:text-indigo-200">
+                            <strong>💡 Explication :</strong> ${qObj.hint}
+                        </div>
+                        `
+                            : ""
+                    }
+
+                    <div class="flex items-center justify-between pt-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                            Bonnes réponses ce stage : <strong class="text-emerald-600">${stageCorrectCount}/${totalQ}</strong>
+                        </span>
+                        ${
+                            !isAnswerChecked
+                                ? `
+                            <button onclick="checkMarioAnswer()" ${selectedOptionIdx === null ? "disabled" : ""}
+                                class="px-5 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 disabled:opacity-40 text-white text-xs font-extrabold shadow-sm transition-all">
+                                Valider la Réponse
+                            </button>
+                            `
+                                : `
+                            <button onclick="nextMarioStep()"
+                                class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition-all flex items-center gap-2">
+                                <span>${currentQuestionIdx < totalQ - 1 ? "Question Suivante →" : "Dépasser le Stage & Ouvrir le Trésor 💎"}</span>
+                            </button>
+                            `
+                        }
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBadgesGrid() {
+            const grid = document.getElementById("badges-10-grid");
+            if (!grid) return;
+
+            grid.innerHTML = BADGES_10.map(badge => {
+                const unlocked = studentPoints >= badge.pointsRequired;
+                const progressPct = Math.min(100, Math.round((studentPoints / badge.pointsRequired) * 100));
+
+                return `
+                    <div class="p-4 rounded-2xl border transition-all flex flex-col justify-between ${
+                        unlocked
+                            ? "bg-white dark:bg-slate-900 border-amber-400 shadow-md"
+                            : "bg-slate-50/80 dark:bg-slate-900/50 border-slate-200/80 dark:border-slate-800 opacity-75"
+                    }">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br ${badge.color} text-white flex items-center justify-center text-base shadow-sm">
+                                    <i class="fa-solid ${badge.icon}"></i>
+                                </div>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                                    unlocked
+                                        ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                                        : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                                }">
+                                    ${unlocked ? "Débloqué ✓" : `${badge.pointsRequired} pts`}
+                                </span>
+                            </div>
+                            <p class="text-xs font-extrabold text-slate-900 dark:text-white">
+                                #${badge.id} ${badge.name}
+                            </p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                                ${badge.desc}
+                            </p>
+                        </div>
+                        <div class="mt-3">
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r ${badge.color} rounded-full" style="width: ${progressPct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+<!-- ... existing code ... -->
